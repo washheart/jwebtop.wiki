@@ -1,3 +1,4 @@
+<pre>
 Use JNI to connect Java and WebTop(base on cef).
 通过JNI连接Java和webtop（基于CEF）。QQ群：JWebTop <b>385365532</b>。
 
@@ -16,3 +17,4 @@ JWebTop对WebTop进行了一些封装，将其变为一个DLL，可以通过JNI�
 两个例子（都已完成）： 
  1.FileManager：用WebTop做界面，java做后台实现文件的管理。 
  2.WithinSwing：将WebTop作为一个“控件”，嵌入到Swing程序中。
+</pre>
