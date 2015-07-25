@@ -1,5 +1,5 @@
 Use JNI to connect Java and WebTop(base on cef).
-通过JNI连接Java和webtop（基于CEF）。QQ群：JWebTop 385365532。
+通过JNI连接Java和webtop（基于CEF）。QQ群：JWebTop <b>385365532</b>。
 
 JWebTop1.0是可用的，请从分支JWebTop_1.0中下载。
 目前master正在基于cef_binary_3.2357.1281.gd660177_windows32重新做。
