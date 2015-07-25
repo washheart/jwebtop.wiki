@@ -3,3 +3,4 @@ Welcome to the jwebtop wiki!
 [[JWebTop说明]]<br/>
 [[编译并运行CEF例子]]<br/>
 [[CEF窗口样式与消息控制]]<br/>
+[[在JS Handler中调用Win Api]]<br/>
