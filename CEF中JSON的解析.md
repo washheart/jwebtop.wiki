@@ -33,5 +33,9 @@ if (!reader.parse(jsons, value))return false; // 使用jsoncpp进行解析
 string methodName = value["m"].asString();    // 取出某字符串，注意这里是string
 Json::Value b = value["b"];
 if(b=NULL) return; // 可以进行空指针判断
-int b_=b.asInt();// 取出一个整数，注意如果json中b不是数字类型，这里会导致【程序奔溃】
+// 可以先判断是否是某个类型，然后再按某个类型来取，否则会导致【程序崩溃】
+int b_=b.asInt();// 取出一个整数，注意如果json中b不是数字类型，这里会导致【程序崩溃】
 </pre>
+
+### 取舍
+如果是较高版本建议用CefParseJSON，容错性强。
