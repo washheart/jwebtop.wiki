@@ -1,8 +1,7 @@
-Welcome to the jwebtop wiki!
-
+欢迎访问JWebTop的Wiki页。
 <hr/>
 [[JWebTop说明]]<br/>
-
+[[JWebTop使用]]<br/>
 
 <hr/>
 [[编译并运行CEF例子]]<br/>
