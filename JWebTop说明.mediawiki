@@ -1,21 +1,23 @@
-<pre>
-Use JNI to connect Java and WebTop(base on cef).
-通过JNI连接Java和webtop（基于CEF）。QQ群：JWebTop <b>385365532</b>。
+=== 源起 ===
+JWebTop最初目的是通过JNI把连接Java和webtop，所以起名为JWebTop。
+但是在升级了chromium后发现通过JNI集成，有时CEF的消息循环控制不好，可能是功力不够,:(
+所以改为用多进程的方式集成java程序和JWebTop.exe，但是项目的名称就懒得改了。
 
-JWebTop1.0是可用的，请从分支JWebTop_1.0中下载。
-目前master正在基于cef_binary_3.2357.1281.gd660177_windows32重新做。
+=== 项目结构 ===
+JWebTop总的项目结构如下：
+    ├─jwebtop_j：JWebTop的java端，是java代码
+    │        
+    ├─jwebtop_c：JWebTop的主要实现，主要是c++/c#代码
+    │  ├─JWebTop
+    │  ├─JWebTop_CSharp_DLL
+    │  ├─JWebTop_CSharp_Lib
+    │  ├─JWebTop_JNI
+    │     
+    ├─demos：各种例子。
+    │  ├─WithinSwing_Java_Demo
+    │  ├─JWebTop_CSharp_Demo
+    │  ├─FileManager_JS_Demo
 
-项目结构：
-	jwebtop_c：webtop的一些修改，主要是c++代码
-	jwebtop_j：webtop的java端，主要是java代码
-	demos：各种例子。
-</pre>
-
+=== webtop ===
 WebTop是依据CEF封装的，可以通过一些js接口与浏览器通信（与nw，node-webkit有点类似，但本地访问能力不强），其目标应该用于开发一些轻客户端（猜的，^_^），但是此项目现在不维护了，:(。 
-JWebTop对WebTop进行了一些封装，将其变为一个DLL，可以通过JNI来与Java进行交互，这样就可以用Java来使用CEF了。
-但是JWebTop和jcef等框架不同，JWebTop不是把CEF当成一个控件嵌入到到现有Java程序中，只是和CEF交换数据。 
-<pre>
-两个例子（都已完成）： 
- 1.FileManager：用WebTop做界面，java做后台实现文件的管理。 
- 2.WithinSwing：将WebTop作为一个“控件”，嵌入到Swing程序中。
-</pre>
+
