@@ -1,11 +1,12 @@
 =JWebTop使用有两种方式=
-    第一，直接JWebTop.exe执行指定的.app文件，然后根据配置显示本地或远程网页。
-    第二，采用多进程方式，将JWebTop.exe和其他程序集成在一起使用。这个有Java、csharp、MFC等方式。
-               目前实现了Java、csharp。
-本文重点讲如何配置.app文件，多进程集成时的配置文件格式与独立执行的相同。如果需要多进程集成，请分别参考：Java多进程集成、csharp多进程集成，MFC多进程集成。
+第一，直接JWebTop.exe执行指定的.app文件，然后根据配置显示本地或远程网页。
+第二，采用多进程方式，将JWebTop.exe和其他程序集成在一起使用。这个有Java、csharp、MFC等方式。
+
+本文重点讲如何配置.app文件，多进程集成时的配置文件格式与独立执行的相同。如果需要多进程集成，请分别参考：[[Java多进程集成]]、[[csharp多进程集成]]，[[MFC多进程集成]]。
 
 = .app配置文件格式=
-.app文件为ini格式文件，分为两个小节：BASE、CEF。[BASE]小节下为JWebTop相关的配置，[CEF]小节：cef配置参数（cef相关参数目前只在应用启动时起作用）。
+.app文件为ini格式文件，分为两个小节：BASE、CEF。
+[BASE]小节下为JWebTop相关的配置，[CEF]小节下为cef配置参数（cef相关参数目前只在应用启动时起作用）。
 
 == [BASE]小节内容：==
 <table>
@@ -33,7 +34,7 @@
 <tr><td>user_data_path</td><td>用户数据保存目录 ，默认值"data/jwebtop"</td></tr>
 <tr><td>cache_path </td><td>浏览器缓存数据的保存目录</td></tr>
 <tr><td>persist_session_cookies</td><td>是否需要持久化用户cookie数据（若要设置为true，需要同时指定cache_path）</td></tr>
-<tr><td>user_agent</td><td></td>HTTP请求中的user_agent,CEF默认是Chorminum的user agent</tr>
+<tr><td>user_agent</td><td>HTTP请求中的user_agent,CEF默认是Chorminum的user agent</td></tr>
 <tr><td>locale</td><td>默认语言，JWebTop默认"zh-CN"。CEF默认是en-US。</td></tr>
 <tr><td>log_severity</td><td>指定日志输出级别，取值[0,1,2,3,4,99]默认不输出(99)</td></tr>
 <tr><td>log_file</td><td>指定调试时的日志文件，默认为"debug.log"。如果关闭日志，则不输出日志</td></tr>
@@ -47,4 +48,5 @@
 </table>
 
 = 启动JWebTop应用 =
-通过“jwebtop.exe [args]"方式可以启动JWebTop应用。args为.app文件的路径，可以是相对路径，也可以是绝对路径。如果未指定args参数，则取同目录下的index.app作为启动时的配置文件。如果目录下没有index.app文件，则打开一个普通窗口并打开同目录Ian的index.html文件。如果Index.html不存在，则显示出错了”出错了（地址：file:///index.html）！“
+通过“jwebtop.exe [args]"方式可以启动JWebTop应用。args为.app文件的路径，可以是相对路径，也可以是绝对路径。
+如果未指定args参数，则取同目录下的index.app作为启动时的配置文件。如果目录下没有index.app文件，则打开一个普通窗口并打开同目录Ian的index.html文件。如果Index.html不存在，则显示出错了”出错了（地址：file:///index.html）！“
