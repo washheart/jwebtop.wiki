@@ -33,13 +33,12 @@ JWebTop_J对JWebTop_JNI生成的dll进行了包装，提供了很多易用的方
       }
 ## dispatcher(browserHWnd, jsonString)：理浏览器发来的json内容，并返回结果。browserHWnd为需要执行json的浏览器句柄；jsonString为浏览器端发来的要执行内容。
 # JWebTopBrowser 此类继承JComponent，提供一个集成浏览器到Swing界面的简便实现。使用方法如下：
-## JWebTopBrowser myWebtopView = new JWebTopBrowser();                         // 创建浏览器
-## myWebtopView.setTopWindow(oneJFrameOrDialog);                                          // 创建浏览器
-## mainPanel.add(myWebtopView);                                                                           // 创建浏览器
-## browserHwnd = myWebtopView.createInernalBrowser(JWebTopConfigs);   // 创建浏览器
+## JWebTopBrowser myWebtopView = new JWebTopBrowser();// 创建浏览器控件（此时浏览器尚未构建）
+## myWebtopView.setTopWindow(oneJFrameOrDialog);// 设置对应的父窗口，必须设置，否则无法将浏览器嵌入
+## mainPanel.add(myWebtopView); // 添加浏览器控件到其他swing容器
+## browserHwnd = myWebtopView.createInernalBrowser(JWebTopConfigs);// 创建内部浏览器（因为要获取窗口句柄，所以此方法只能在oneJFrameOrDialog创建并显示后才可以调用。可以首先将oneJFrameOrDialog的大小置为0，显示一下。）
 ## createInernalBrowser还有一个(appFile, url, itle, icon)形式，也可以用于创建浏览器并返回句柄。
 #JWebTopException：JWebTop可能发生的异常。
-
 
 
 
