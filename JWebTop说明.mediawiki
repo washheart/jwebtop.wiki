@@ -1,6 +1,6 @@
 === 源起 ===
-JWebTop最初目的是通过JNI把连接Java和webtop，所以起名为JWebTop。
-但是在升级了chromium后发现通过JNI集成，有时CEF的消息循环控制不好，可能是功力不够,:(
+JWebTop最初目的是通过JNI把连接Java和webtop，所以起名为JWebTop。<br/>
+但是在升级了chromium后发现通过JNI集成，有时CEF的消息循环控制不好，可能是功力不够,:(<br/>
 所以改为用多进程的方式集成java程序和JWebTop.exe，但是项目的名称就懒得改了。
 
 === 项目结构 ===
