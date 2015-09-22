@@ -47,9 +47,7 @@
 <tr><td>proxyAuthPwd</td><td>登录代理服务器时需要的密码</td></tr>
 </table>
 
-= 启动JWebTop应用 =
-通过“jwebtop.exe [args]"方式可以启动JWebTop应用。args为.app文件的路径，可以是相对路径，也可以是绝对路径。<br/>
-如果未指定args参数，则取同目录下的index.app作为启动时的配置文件。如果目录下没有index.app文件，则打开一个普通窗口并打开同目录下的index.html文件。如果Index.html不存在，则显示出错了”出错了（地址：file:///index.html）！“<br/>
+= 依赖资源 =
 运行前需要拷贝依赖的dll和资源文件到当前运行目录(可以到Q群[JWebTop:385365532]下载)，包括：
 # locales目录，支持多国语言的资源。不可裁剪。
 # cef.pak、cef_100_percent.pak、cef_200_percent.pak，cef运行时需要的资源。不可裁剪。
@@ -58,3 +56,6 @@
 # wow_helper.exe，win32与win64兼容工具。不可裁剪。
 # ffmpegsumo.dll，多媒体支持。如果不需要播放视频等，可以裁剪。
 # d3dcompiler_43.dll、d3dcompiler_47.dll、libEGL.dll、libGLESv2.dll，WebGL支持。可以裁剪。
+= 启动JWebTop应用 =
+通过“jwebtop.exe [args]"方式可以启动JWebTop应用。args为.app文件的路径，可以是相对路径，也可以是绝对路径。<br/>
+如果未指定args参数，则取同目录下的index.app作为启动时的配置文件。如果目录下没有index.app文件，则打开一个普通窗口并打开同目录下的index.html文件。如果Index.html不存在，则显示出错了”出错了（地址：file:///index.html）！“<br/>
