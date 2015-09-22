@@ -4,20 +4,20 @@ JWebTop最初目的是通过JNI把连接Java和webtop，所以起名为JWebTop�
 所以改为用多进程的方式集成java程序和JWebTop.exe，但是项目的名称就懒得改了。
 
 === 项目结构 ===
-JWebTop总的项目结构如下：
-    ├─jwebtop_j：JWebTop的java端，是java代码
+JWebTop项目结构如下：
+    ├─jwebtop_j：[Java项目] 包装c++编写的dll为java的jar包           
     │        
     ├─jwebtop_c：JWebTop的主要实现，主要是c++/c#代码
-    │  ├─JWebTop
-    │  ├─JWebTop_CSharp_DLL
-    │  ├─JWebTop_CSharp_Lib
-    │  ├─JWebTop_JNI
+    │  ├─JWebTop               [C++项目]    用于构建JWebTop.exe
+    │  ├─JWebTop_CSharp_DLL    [C++项目]    用于封装给csharp使用的dll
+    │  ├─JWebTop_CSharp_Lib    [CSharp项目] 包装c++编写的dll为c#运行时dll
+    │  ├─JWebTop_JNI           [C++项目]    用于封装给java使用的dll
     │     
     ├─demos：各种例子。
-    │  ├─WithinSwing_Java_Demo
-    │  ├─JWebTop_CSharp_Demo
-    │  ├─FileManager_JS_Demo
+    │  ├─WithinSwing_Java_Demo [Java项目]    将两个cef浏览器嵌入到Java Swing界面，且与Java交互的例子 
+    │  ├─JWebTop_CSharp_Demo   [Csharp项目]  将两个cef浏览器嵌入到csharp界面，且与csharp交互的例子
+    │  ├─JWebTop_MFC_Demo      [MFC项目]     （尚未实现）将两个cef浏览器嵌入到MFC界面，且与MFC交互的例子
+    │  ├─FileManager_JS_Demo   [JS项目]      （尚未实现）直接使用JWebTop.exe结合js实现一个文件管理器
 
 === webtop ===
 WebTop是依据CEF封装的，可以通过一些js接口与浏览器通信（与nw，node-webkit有点类似，但本地访问能力不强），其目标应该用于开发一些轻客户端（猜的，^_^），但是此项目现在不维护了，:(。 
-
