@@ -1,0 +1,48 @@
+=== 准备工作 ===
+# 参考[[JWebTop说明]]了解项目结构，下载并编译JWebTop_J、JWebTop、JWebTop_JNI三个项目，并拷贝依赖的资源到项目运行目录。（也可以到Q群[JWebTop:385365532]下载编译好的）。
+# 查看[[JWebTop使用]]了解.app配置文件中各个配置参数的作用。
+=== 集成说明 ===
+JWebTop_J对JWebTop_JNI生成的dll进行了包装，提供了很多易用的方法，这些方法定义在JWebTopNative类中。建议使用时自己新建一个JWebTopNative的包装类，避免JWebTopNative接口方法改变时受太大影响。使用步骤如下：
+# 设置分发处理器：JWebTopNative.setJsonHandler(someJWebtopJSONDispater)。只有设置了分发处理器，java端才能接收浏览器发来的消息，才能对此进行处理。
+# 创建JWebTop进程：JWebTopNative.createJWebTop(processPath, appDefFile)。
+## processPath指向JWebTop项目创建的JWebTop.exe文件的路径。此处JWebTop.exe可以改为其他名字。
+## appDefFile指向.app配置文件。配置文件说明参见：[[JWebTop使用]]。
+# 创建JWebTop浏览器，这里JWebTopNative提供了四个方法：
+## createBrowserByAppFile(appDefFile)：appDefFile指向.app配置文件。配置文件说明参见：[[JWebTop使用]]。此方法内部新建JWebTopConfigs对象，并为其设置appDefFile属性，然后调用createBrowser(JWebTopConfigs)方法。
+## createBrowserByAppFile(appDefFile,parenHwnd)：appDefFile指向.app配置文件；parenHwnd为新创建的浏览器所在的父窗口句柄。此方法内部新建JWebTopConfigs对象，并为其设置appDefFile和parenHwnd属性，然后调用createBrowser(JWebTopConfigs)方法。
+## createBrowser(JWebTopConfigs)：该方法会根据JWebTopConfigs生成json字符串（生成时，会移除那些是默认属性值的属性），然后调用createBrowserByJSON方法。
+## createBrowserByJSON(jWebTopConfigJSON)：调用对应的JNI方法，创建浏览器，并返回创建好的浏览器的句柄。
+# 关闭某浏览器:JWebTopNative.closeBrowser(browserHWnd) 。
+# 退出JWebTop进程:JWebTopNative.exit().
+=== 其他类与方法介绍 ===
+# JWebTopNative
+## executeJSON_Wait(jsonString)：将jsonString发送到浏览器的invokeByDLL方法，并将js中invokeByDLL的执行结果返回。
+## executeJSON_NoWait(jsonString)：将jsonString发送到浏览器的invokeByDLL方法，不等待js的执行结果。
+## executeJS_Wait(jsString)：将jsString作为脚本在浏览器中执行，并等待返回结果。推荐executeJSON_Wait，以避免复杂的js字符串转码问题，同时也可以在js端总控各种dll调用。
+## executeJS_NoWait(jsString)：将jsString作为脚本在浏览器中执行，但是不等待其执行结果。推荐executeJSON_NoWait，以避免复杂的js字符串转码问题，同时也可以在js端总控各种dll调用。
+## getWindowHWND(aComponent)：获取某组件对应的窗口句柄。
+## setSize/getSize/getScreenSize/setLocation/getLocation/setBound/getBound/getWindowClient：获取/设置某窗口的大小、位置等。
+## bringToTop/focus/hide/max/mini/restore/isVisible/setTopMost：获取/设置窗口的隐藏、显示、层级等状态信息。
+# JWebTopConfigs：对应.app配置文件中的各个配置属性，具体请参见：[[JWebTop使用]]。
+# JWebtopJSONDispater：用来响应浏览器的JSON调用。
+## resetThreadClassLoader：这个方法主要是用于重新设置当前线程的类加载器，否则可能有些类无法加载。一般可以这样实现
+      private ClassLoader DEFAULT = SomeJSONDispater.class.getClassLoader(); 
+      @Override 
+      public void resetThreadClassLoader() {
+             Thread.currentThread().setContextClassLoader(DEFAULT);
+      }
+## dispatcher(browserHWnd, jsonString)：理浏览器发来的json内容，并返回结果。browserHWnd为需要执行json的浏览器句柄；jsonString为浏览器端发来的要执行内容。
+# JWebTopBrowser 此类继承JComponent，提供一个集成浏览器到Swing界面的简便实现。使用方法如下：
+## JWebTopBrowser myWebtopView = new JWebTopBrowser();                         // 创建浏览器
+## myWebtopView.setTopWindow(oneJFrameOrDialog);                                          // 创建浏览器
+## mainPanel.add(myWebtopView);                                                                           // 创建浏览器
+## browserHwnd = myWebtopView.createInernalBrowser(JWebTopConfigs);   // 创建浏览器
+## createInernalBrowser还有一个(appFile, url, itle, icon)形式，也可以用于创建浏览器并返回句柄。
+#JWebTopException：JWebTop可能发生的异常。
+
+
+
+
+
+
+
