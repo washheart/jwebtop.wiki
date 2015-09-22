@@ -45,8 +45,8 @@ handler：当前浏览器窗口的句柄。
 ==== 多进程交互 ====
 集成到其他程序时，通过下表方法与其他程序交互。不同的程序的集成方法不同，但类似，参见【[[Java多进程集成]]的JWebtopJSONDispater】。
 <table>
-<tr><td>invokeRemote_Wait(jsonstring,handler)</td><td></td></tr>
-<tr><td>invokeRemote_NoWait(jsonstring,handler)</td><td>从JS调用远程进程代码</td></tr>
+<tr><td>invokeRemote_Wait(jsonstring,handler)</td><td>从JS调用远程进程代码，并等待远程的执行结果</td></tr>
+<tr><td>invokeRemote_NoWait(jsonstring,handler)</td><td>从JS调用远程进程代码，但不等待远程的执行结果</td></tr>
 </table>
 === 内置事件 ===
 <table>
@@ -58,6 +58,7 @@ handler：当前浏览器窗口的句柄。
 </table>
 === 使用举例 ===
 ==== 拖动无边框窗口 ====
+<pre>
 <script type="text/javascript">
  addEventListener("JWebTopReady",function(){// 等待JWebTop初始化后执行一些设置操作	
   JWebTop.enableDrag(true);// 设置窗口可以通过页面来拖动
@@ -72,3 +73,4 @@ handler：当前浏览器窗口的句柄。
   // JWebTop.showDev();// 启动后，自动打开开发工具
  });
 </script>
+</pre>
