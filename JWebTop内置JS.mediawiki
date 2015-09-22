@@ -17,7 +17,8 @@ handler：当前浏览器窗口的句柄。
 <table>
 <tr><td>setTitle(title, handler)</td><td>设置窗口名称</td></tr>
 <tr><td>getTitle(handler)</td><td>获取窗口名称，返回值为一字符串</td></tr>
-<tr><td>setWindowStyle(exStyle,[handler])</td><td>高级函数，设置窗口额外属性，诸如置顶之类。</td></tr>
+<tr><td>setWindowStyle(style,[handler])</td><td>高级函数，设置窗口额外属性，对应创建窗口的dwStyle。</td></tr>
+<tr><td>setWindowExStyle(exStyle,[handler])</td><td>高级函数，设置窗口额外属性，对应创建窗口的dwExStyle。</td></tr>
 <tr><td>bringToTop(handler)</td><td>窗口移到最顶层</td></tr>
 <tr><td>focus(handler)</td><td>使窗口获得焦点</td></tr>
 <tr><td>hide(handler)</td><td>隐藏窗口</td></tr>
@@ -36,7 +37,6 @@ handler：当前浏览器窗口的句柄。
 <tr><td>enableDrag(true|false)</td><td>允许窗口可以用鼠标拖动网页方式移动</td></tr>
 <tr><td>startDrag()</td><td>开始鼠标拖到</td></tr>
 <tr><td>stopDrag()</td><td>停止鼠标拖到</td></tr>
-
 <tr><td>runApp(appName,handler)</td><td>通过app配置打开一个新的浏览器窗口，appName为.app文件路径。</td></tr>
 <tr><td>runAppMore(app,parentWin,url,name,icon,x,y,w,h,handler)</td><td>通过app配置打开一个新的浏览器窗口。appName为.app文件路径；url为要打开的地址，可以为null；name为打开后窗口的标题，可以为null；icon为打开后窗口的图标
 ，可以为null；x、y、w、h为打开后窗口的坐标，为-1时跳过。</td></tr>
