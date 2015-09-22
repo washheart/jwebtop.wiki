@@ -38,7 +38,8 @@ handler：当前浏览器窗口的句柄。
 <tr><td>startDrag()</td><td>开始鼠标拖到</td></tr>
 <tr><td>stopDrag()</td><td>停止鼠标拖到</td></tr>
 <tr><td>runApp(appName,handler)</td><td>通过app配置打开一个新的浏览器窗口，appName为.app文件路径。</td></tr>
-<tr><td>runAppMore(app,parentWin,url,name,icon,x,y,w,h,handler)</td><td>通过app配置打开一个新的浏览器窗口。appName为.app文件路径；url为要打开的地址，可以为null；name为打开后窗口的标题，可以为null；icon为打开后窗口的图标
+<tr><td>runAppMore(app,parentWin
+,url,name,icon,x,y,w,h,handler)</td><td>通过app配置打开一个新的浏览器窗口。appName为.app文件路径；url为要打开的地址，可以为null；name为打开后窗口的标题，可以为null；icon为打开后窗口的图标
 ，可以为null；x、y、w、h为打开后窗口的坐标，为-1时跳过。</td></tr>
 </table>
 
