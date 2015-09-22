@@ -2,6 +2,7 @@
 <hr/>
 [[JWebTop说明]]<br/>
 [[JWebTop使用]]<br/>
+[[JWebTop内置JS]]<br/>
 
 <hr/>
 [[编译并运行CEF例子]]<br/>
