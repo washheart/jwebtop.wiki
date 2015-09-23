@@ -52,8 +52,7 @@
        // object ->SetValue("fun2", func, V8_PROPERTY_ATTRIBUTE_NONE);// 还可再注册一个名称
        ..............................................
    }
-2、此时对应的JWebTopJSHandler中可以不用通过多个 if-else来判断名称了。
-      此时，如果同一个func被注册为多个名称了，也是可以通过name来区分不同调用的。             
+2、此时对应的JWebTopJSHandler中可以不用通过多个 if-else来判断名称了。（此时，如果同一个func被注册为多个名称了，也是可以通过name来区分不同调用的。）             
    bool JWebTopJSHandler::Execute(const CefString& name,
      CefRefPtr<CefV8Value> object,
      const CefV8ValueList& arguments,
@@ -67,11 +66,8 @@
         }
         retval = CefV8Value::CreateString(CefString("JS函数的返回值"));
         return true;// JWebTopJSHandler::Execute方法的返回值，true表示方法执行成功了
-   }
-        
-3、此方式的好处是每个JS函数只处理自己的内容，符合分离的原则。（当然也可以将多个js函数注册到同一个Handle）
-<br/>
-      不好的地方在于，各个js函数没有被包起来置于同一命名空间下，不利于复杂JS环境下的集成。
+   }        
+3、此方式的好处是每个JS函数只处理自己的内容，符合分离的原则。（当然也可以将多个js函数注册到同一个Handle）<br/>不好的地方在于，各个js函数没有被包起来置于同一命名空间下，不利于复杂JS环境下的集成。
 
 === 结合前两种方式  ===                                                                                          
 1、还是在CefRenderProcessHandler的OnContextCreated中执行注册   
