@@ -3,6 +3,7 @@
 # 查看[[JWebTop使用]]了解.app配置文件中各个配置参数的作用。
 === 集成说明 ===
 JWebTop_J对JWebTop_JNI生成的dll进行了包装，提供了很多易用的方法，这些方法定义在JWebTopNative类中。建议使用时自己新建一个JWebTopNative的包装类，避免JWebTopNative接口方法改变时受太大影响。使用步骤如下：
+# 加载dll。用System.load或System.loadLibrary加载dll。
 # 设置分发处理器：JWebTopNative.setJsonHandler(someJWebtopJSONDispater)。只有设置了分发处理器，java端才能接收浏览器发来的消息，才能对此进行处理。
 # 创建JWebTop进程：JWebTopNative.createJWebTop(processPath, appDefFile)。
 ## processPath指向JWebTop项目创建的JWebTop.exe文件的路径。此处JWebTop.exe可以改为其他名字。
@@ -39,7 +40,6 @@ JWebTop_J对JWebTop_JNI生成的dll进行了包装，提供了很多易用的方
 ## browserHwnd = myWebtopView.createInernalBrowser(JWebTopConfigs);// 创建内部浏览器（因为要获取窗口句柄，所以此方法只能在oneJFrameOrDialog创建并显示后才可以调用。可以首先将oneJFrameOrDialog的大小置为0，显示一下。）
 ## createInernalBrowser还有一个(appFile, url, itle, icon)形式，也可以用于创建浏览器并返回句柄。
 #JWebTopException：JWebTop可能发生的异常。
-
 
 
 
