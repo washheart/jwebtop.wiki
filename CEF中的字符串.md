@@ -23,7 +23,8 @@ CEF的VS项目是unicode字符集，所以基于CEF新建项目时也要选择un
 		std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> cvt;
 		std::u16string u16_cvt_str=cvt.from_bytes(s);
 		return wstring(u16_cvt_str.begin(), u16_cvt_str.end());
-	}</pre>
+	}
+</pre>
 
 ### GBK字符串中的string和wstring
 将wstring转换为string(转换后是GBK）
