@@ -46,7 +46,9 @@ handler：当前浏览器窗口的句柄。
 ==== 多进程交互 ====
 集成到其他程序时，通过下表方法与其他程序交互。不同的程序的集成方法不同，但类似，参见【[[Java多进程集成]]的JWebtopJSONDispater】。
 <table>
-<tr><td>invokeRemote_Wait(jsonstring,handler)</td><td>从JS调用远程进程代码，并等待远程的执行结果</td></tr>
+<tr><td>invokeRemote_CallBack(jsonstring,callback,handler)</td><td>从JS调用主进程代码，远程代码执行完毕后，会回到callback指定的函数。<br/>
+callback是一个字符串，并且其指定的函数是window的直接子对象。callback可以是链接对象字符串(如a.b.c)，最大长度不得超过100个字节(中文等字符是占两个字节的)。
+</td></tr>
 <tr><td>invokeRemote_NoWait(jsonstring,handler)</td><td>从JS调用远程进程代码，但不等待远程的执行结果</td></tr>
 </table>
 === 内置事件 ===
